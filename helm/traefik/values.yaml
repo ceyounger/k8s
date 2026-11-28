@@ -4,6 +4,12 @@ deployment:
     admission.datadoghq.com/enabled: "false"
 image:
   tag: v3.7.20
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 256Mi  
 ingressRoute:
   dashboard:
     enabled: true
