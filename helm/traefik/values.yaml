@@ -1,7 +1,9 @@
 deployment:
-  replicas: 2   # CHANGED: was 1
+  replicas: 2
+  podLabels:
+    admission.datadoghq.com/enabled: "false"
 image:
-  tag: v3.7
+  tag: v3.7.20
 ingressRoute:
   dashboard:
     enabled: true
