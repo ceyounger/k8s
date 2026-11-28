@@ -6,8 +6,8 @@ ingressRoute:
   dashboard:
     enabled: true
     entryPoints:
-    - websecure
-    matchRule: Host(`traefik.taius.io`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
+    - internal   # CHANGED: was websecure
+    matchRule: Host(`traefik.sfo2.internal`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))   # CHANGED: was traefik.taius.io
     middlewares:
     - name: dashboard-auth
     services:
