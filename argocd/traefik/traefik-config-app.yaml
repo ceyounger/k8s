@@ -1,0 +1,21 @@
+# DOKS Traefik routing config (not docker01)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ceyounger/k8s.git
+    targetRevision: HEAD
+    path: traefik/config
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    # Manual sync only
+    syncOptions:
+      - ServerSideApply=true
+      - Prune=false
+      - Delete=false

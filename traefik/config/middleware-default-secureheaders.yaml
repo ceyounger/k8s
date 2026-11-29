@@ -1,0 +1,27 @@
+# DOKS Traefik (not docker01)
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: secureheaders
+  namespace: default
+spec:
+  headers:
+    accessControlAllowMethods:
+    - GET
+    - OPTIONS
+    - PUT
+    accessControlMaxAge: 100
+    browserXssFilter: true
+    contentTypeNosniff: true
+    customFrameOptionsValue: allow-from https:taius.io
+    customResponseHeaders:
+      X-Robots-Tag: none,noarchive,nosnippet,notranslate,noimageindex
+      server: ''
+    forceSTSHeader: true
+    hostsProxyHeaders:
+    - X-Forwarded-Host
+    permissionsPolicy: camera 'none'; geolocation 'none'; microphone 'none'; payment 'none'; usb 'none'; vr 'none'
+    referrerPolicy: same-origin
+    stsIncludeSubdomains: true
+    stsPreload: true
+    stsSeconds: 63072000
