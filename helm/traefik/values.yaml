@@ -62,6 +62,13 @@ ports:
     expose:
       default: false
       internal: true
+  internal-tls:
+    port: 8444
+    exposedPort: 443
+    protocol: TCP
+    expose:
+      default: false
+      internal: true      
 providers:
   kubernetesCRD:
     enabled: true
