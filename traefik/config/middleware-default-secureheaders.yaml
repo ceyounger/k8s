@@ -22,6 +22,6 @@ spec:
     - X-Forwarded-Host
     permissionsPolicy: camera 'none'; geolocation 'none'; microphone 'none'; payment 'none'; usb 'none'; vr 'none'
     referrerPolicy: same-origin
-    stsIncludeSubdomains: true
-    stsPreload: true
-    stsSeconds: 63072000
+    stsIncludeSubdomains: false
+    stsPreload: false
+    stsSeconds: 2592000
