@@ -68,7 +68,7 @@ ports:
     protocol: TCP
     expose:
       default: false
-      internal: true      
+      internal: true
 providers:
   kubernetesCRD:
     enabled: true
