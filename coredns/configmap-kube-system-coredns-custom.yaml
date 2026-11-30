@@ -6,7 +6,7 @@ metadata:
   namespace: kube-system
 data:
   custom.server: |
-    sfo2.internal:53 {
+    sfo2.internal:53 sfo2.taius.internal:53 {
         errors
         cache 30
         forward . 10.138.208.252

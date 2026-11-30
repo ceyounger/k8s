@@ -8,6 +8,7 @@ spec:
   secretName: argocd-internal-tls
   dnsNames:
   - argocd.sfo2.internal
+  - argocd.sfo2.taius.internal
   privateKey:
     algorithm: ECDSA
     size: 256
