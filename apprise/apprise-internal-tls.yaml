@@ -1,0 +1,55 @@
+# DOKS: HTTPS for apprise on the internal load balancer, certificate from step-ca
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: apprise-internal
+  namespace: general-services
+spec:
+  secretName: apprise-internal-tls
+  dnsNames:
+  - apprise.sfo2.internal
+  - apprise.sfo2.taius.internal
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    kind: ClusterIssuer
+    name: step-ca
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: apprise-internal-tls
+  namespace: general-services
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: internal-tls
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+  - secretName: apprise-internal-tls
+    hosts:
+    - apprise.sfo2.internal
+    - apprise.sfo2.taius.internal
+  rules:
+  - host: apprise.sfo2.internal
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: apprise-api
+            port:
+              number: 8000
+  - host: apprise.sfo2.taius.internal
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: apprise-api
+            port:
+              number: 8000
