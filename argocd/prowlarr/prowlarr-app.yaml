@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prowlarr
+  namespace: argocd
+spec:
+  destination:
+    namespace: media-services
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: prowlarr
+    repoURL: https://github.com/ceyounger/k8s.git
+    targetRevision: HEAD

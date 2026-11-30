@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: apprise
+  namespace: argocd
+spec:
+  destination:
+    namespace: general-services
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: apprise
+    repoURL: https://github.com/ceyounger/k8s.git
+    targetRevision: HEAD
