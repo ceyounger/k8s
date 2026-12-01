@@ -1,0 +1,26 @@
+# DOKS Portainer (not docker01). Save as argocd/portainer/portainer-app.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: portainer
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: portainer
+    server: https://kubernetes.default.svc
+  source:
+    repoURL: https://portainer.github.io/k8s/
+    chart: portainer
+    targetRevision: 245.4.0
+    helm:
+      parameters: []   # clears the old overrides, which would otherwise beat "values"
+      values: |-
+        ingress:
+          enabled: false
+        service:
+          type: ClusterIP
+  syncPolicy:
+    # Manual sync only
+    syncOptions:
+    - ServerSideApply=true
