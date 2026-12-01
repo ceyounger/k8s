@@ -9,13 +9,13 @@ spec:
   - internal-tls
   routes:
   - kind: Rule
-    match: (Host(`argocd.sfo2.internal`) || Host(`argocd.sfo2.taius.internal`))
+    match: (Host(`argocd.sfo2.taius.internal`))
     priority: 10
     services:
     - name: argocd-server
       port: 80
   - kind: Rule
-    match: (Host(`argocd.sfo2.internal`) || Host(`argocd.sfo2.taius.internal`)) && Header(`Content-Type`, `application/grpc`)
+    match: (Host(`argocd.sfo2.taius.internal`)) && Header(`Content-Type`, `application/grpc`)
     priority: 11
     services:
     - name: argocd-server

@@ -7,7 +7,6 @@ metadata:
 spec:
   secretName: prowlarr-internal-tls
   dnsNames:
-  - prowlarr.sfo2.internal
   - prowlarr.sfo2.taius.internal
   privateKey:
     algorithm: ECDSA
@@ -30,7 +29,6 @@ spec:
   tls:
   - secretName: prowlarr-internal-tls
     hosts:
-    - prowlarr.sfo2.internal
     - prowlarr.sfo2.taius.internal
   rules:
   - host: prowlarr.sfo2.internal
