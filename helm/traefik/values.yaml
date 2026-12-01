@@ -14,13 +14,15 @@ ingressRoute:
   dashboard:
     enabled: true
     entryPoints:
-    - internal   # CHANGED: was websecure
-    matchRule: (Host(`traefik.sfo2.internal`) || Host(`traefik.sfo2.taius.internal`)) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))   # CHANGED: was traefik.taius.io
+    - internal-tls
+    matchRule: Host(`traefik.sfo2.taius.internal`) && (PathPrefix(`/dashboard`) || PathPrefix(`/api`))
     middlewares:
     - name: dashboard-auth
     services:
     - kind: TraefikService
       name: api@internal
+    tls:
+      secretName: traefik-dashboard-internal-tls
 metrics:
   prometheus:
     enabled: true

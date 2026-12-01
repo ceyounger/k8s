@@ -1,0 +1,17 @@
+# DOKS Traefik (not docker01): internal certificate for the dashboard, issued by step-ca
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: traefik-dashboard-internal
+  namespace: traefik
+spec:
+  secretName: traefik-dashboard-internal-tls
+  dnsNames:
+  - traefik.sfo2.taius.internal
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    kind: ClusterIssuer
+    name: step-ca
