@@ -1,0 +1,16 @@
+# DOKS Portainer internal ingress (not docker01). Save as argocd/portainer/portainer-config-app.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: portainer-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ceyounger/k8s.git
+    targetRevision: HEAD
+    path: portainer
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: portainer
+  # Manual sync only

@@ -1,0 +1,43 @@
+# DOKS Traefik (not docker01): Portainer over HTTPS on the internal load balancer, certificate from step-ca
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: portainer-internal
+  namespace: portainer
+spec:
+  secretName: portainer-internal-tls
+  dnsNames:
+  - portainer.sfo2.taius.internal
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    kind: ClusterIssuer
+    name: step-ca
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: portainer-internal-tls
+  namespace: portainer
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: internal-tls
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+  - secretName: portainer-internal-tls
+    hosts:
+    - portainer.sfo2.taius.internal
+  rules:
+  - host: portainer.sfo2.taius.internal
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: portainer
+            port:
+              number: 9000
